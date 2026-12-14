@@ -1589,12 +1589,15 @@ static BOOL my_pre_connect(freerdp* instance)
 		}
 	}
 
-	// GFX 图形管道
+	// GFX 图形管道：CLI/.rdp 指定编码时保留解析结果，不再覆盖为 AVC444。
 	freerdp_settings_set_bool(settings, FreeRDP_SupportGraphicsPipeline, TRUE);
 	freerdp_settings_set_bool(settings, FreeRDP_GfxThinClient, TRUE);
-	freerdp_settings_set_bool(settings, FreeRDP_GfxH264, TRUE);
-	freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444, TRUE);
-	freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444v2, TRUE);
+	if (g_cli_argc <= 1)
+	{
+		freerdp_settings_set_bool(settings, FreeRDP_GfxH264, TRUE);
+		freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444, TRUE);
+		freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444v2, TRUE);
+	}
 	freerdp_settings_set_bool(settings, FreeRDP_FrameMarkerCommandEnabled, TRUE);
 	freerdp_settings_set_uint32(settings, FreeRDP_FrameAcknowledge, 2);
 	freerdp_settings_set_bool(settings, FreeRDP_AllowFontSmoothing, TRUE);
